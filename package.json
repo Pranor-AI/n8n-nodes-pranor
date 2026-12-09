@@ -13,7 +13,11 @@
     "local-ai",
     "self-hosted"
   ],
-  "author": "PranorAI <support@pranor.ai> (https://pranor.ai)",
+  "author": {
+    "name": "PranorAI",
+    "email": "support@pranor.ai",
+    "url": "https://pranor.ai"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Pranor-AI/n8n-nodes-pranor.git"
