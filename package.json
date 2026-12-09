@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-pranor",
+  "version": "0.1.0",
+  "description": "n8n node for Pranor Star: use the AI models on your own server from n8n workflows",
+  "license": "MIT",
+  "homepage": "https://github.com/Pranor-AI/n8n-nodes-pranor#readme",
+  "keywords": [
+    "n8n-community-node-package",
+    "pranor",
+    "pranor-star",
+    "ai",
+    "llm",
+    "local-ai",
+    "self-hosted"
+  ],
+  "author": "PranorAI (https://pranor.ai)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pranor-AI/n8n-nodes-pranor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pranor-AI/n8n-nodes-pranor/issues"
+  },
+  "engines": {
+    "node": ">=22.16"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/PranorStarApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/PranorStar/PranorStar.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.4",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^19.0.4",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
