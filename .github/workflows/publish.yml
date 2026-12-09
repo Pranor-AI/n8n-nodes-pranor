@@ -25,6 +25,3 @@ jobs:
         env:
           # prepublishOnly (n8n-node prerelease) refuses a plain npm publish unless this is set
           RELEASE_MODE: true
-          # FIRST RELEASE ONLY: a temporary token, because trusted publishing can be set up only once the package exists.
-          # After the first publish, delete the NPM_TOKEN secret and this line (see README Releasing).
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

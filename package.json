@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-pranor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for Pranor Star: use the AI models on your own server from n8n workflows",
   "license": "MIT",
   "homepage": "https://github.com/Pranor-AI/n8n-nodes-pranor#readme",

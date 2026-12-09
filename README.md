@@ -58,7 +58,7 @@ n8n's built-in **OpenAI** credential and **OpenAI Chat Model** also work: set th
 
 ## Releasing (maintainers)
 
-Versions are published only by GitHub Actions (`.github/workflows/publish.yml`) with an npm provenance statement, when a tag such as `0.1.1` is pushed. The very first release uses a temporary npm token stored as the GitHub secret `NPM_TOKEN` (npm lets you set up Trusted publishing only once the package exists). Right after it: set npm **Trusted publishing** to this repository and `publish.yml`, delete the `NPM_TOKEN` secret, revoke the token on npm, and remove the `NODE_AUTH_TOKEN` line from `publish.yml`.
+Versions are published only by GitHub Actions (`.github/workflows/publish.yml`) with an npm provenance statement, when a tag such as `0.1.1` is pushed. Releases use npm **Trusted publishing** (set to this repository and `publish.yml`), so no npm token is stored anywhere. Bump `version` in `package.json` and `package-lock.json`, commit, then push a tag with the same number.
 
 ## Licence and trademark
 
