@@ -27,14 +27,24 @@ export class PranorStar implements INodeType {
             name: 'Ask a Model',
             value: 'ask',
             action: 'Ask a model',
-            routing: { request: { method: 'POST', url: '/chat/completions', body: { messages: '={{ [ ...($parameter["system"] ? [{ role: "system", content: $parameter["system"] }] : []), { role: "user", content: $parameter["prompt"] } ] }}' } } },
+            routing: { request: { method: 'POST', url: '/chat/completions', body: { messages: '={{ [ ...($parameter.additionalOptions?.system ? [{ role: "system", content: $parameter.additionalOptions.system }] : []), { role: "user", content: $parameter["prompt"] } ] }}' } } },
           },
           { name: 'List Models', value: 'models', action: 'List models', routing: { request: { method: 'GET', url: '/models' } } },
         ],
       },
-      { displayName: 'Model', name: 'model', type: 'string', default: '', displayOptions: { show: { operation: ['ask'] } }, description: 'A name from List Models. Empty uses the server default.', routing: { send: { type: 'body', property: 'model', value: '={{ $value || undefined }}' } } },
       { displayName: 'Prompt', name: 'prompt', type: 'string', typeOptions: { rows: 4 }, default: '', required: true, displayOptions: { show: { operation: ['ask'] } } },
-      { displayName: 'Instructions', name: 'system', type: 'string', typeOptions: { rows: 2 }, default: '', displayOptions: { show: { operation: ['ask'] } }, description: 'Optional: how the model should answer' },
+      {
+        displayName: 'Additional Options',
+        name: 'additionalOptions',
+        type: 'collection',
+        placeholder: 'Add Option',
+        default: {},
+        displayOptions: { show: { operation: ['ask'] } },
+        options: [
+          { displayName: 'Instructions', name: 'system', type: 'string', typeOptions: { rows: 2 }, default: '', description: 'Optional: how the model should answer' },
+          { displayName: 'Model', name: 'model', type: 'string', default: '', description: 'A name from List Models. Empty uses the server default.', routing: { send: { type: 'body', property: 'model', value: '={{ $value || undefined }}' } } },
+        ],
+      },
     ],
   }
 }
